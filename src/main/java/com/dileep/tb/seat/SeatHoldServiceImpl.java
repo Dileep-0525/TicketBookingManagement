@@ -7,7 +7,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.dileep.tb.entity.SeatHoldEntity;
 import com.dileep.tb.entity.ShowSeatEntity;
+import com.dileep.tb.enums.ShowTypeEnum;
 import com.dileep.tb.hold.CreateSeatHoldRequest;
+import com.dileep.tb.hold.SeatHoldRepository;
 import com.dileep.tb.hold.SeatHoldResponse;
 
 import lombok.RequiredArgsConstructor;
@@ -41,7 +43,7 @@ public class SeatHoldServiceImpl implements SeatHoldService {
 
 		createHoldEntity(hold, seats);
 
-		seats.forEach(seat -> seat.setStatus(ShowSeatStatus.HELD));
+		seats.forEach(seat -> seat.setStatus(ShowTypeEnum.HELD));
 
 		createOutboxEvent(hold);
 

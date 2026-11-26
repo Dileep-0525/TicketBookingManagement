@@ -14,7 +14,7 @@ public interface BookingService {
 
 	BookingResponse getBookingEntity(Long BookingEntityId, Long userId);
 
-	PageResponse<BookingResponse> getUserBookingEntitys(Long userId, Pageable pageable);
+//	PageResponse<BookingResponse> getUserBookingEntitys(Long userId, Pageable pageable);
 
 	CancelBookingResponse cancelBookingEntity(Long BookingEntityId, Long userId, String idempotencyKey);
 

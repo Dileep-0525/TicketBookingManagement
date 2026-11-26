@@ -2,6 +2,8 @@ package com.dileep.tb.entity;
 
 import java.time.LocalDateTime;
 
+import com.dileep.tb.enums.ShowStatusEnum;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -38,7 +40,7 @@ public class ShowEntity {
 	private LocalDateTime endTime;
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false, length = 30)
-	private ShowStatus status;
+	private ShowStatusEnum status;
 	@Column(name = "created_at")
 	private LocalDateTime createdAt;
 	@Column(name = "updated_at")

@@ -2,6 +2,8 @@ package com.dileep.tb.hold;
 
 import java.util.List;
 
+import com.dileep.tb.entity.SeatHoldItemEntity;
+
 public interface SeatHoldService {
 
 	SeatHoldResponse createHold(Long showId, Long userId, CreateSeatHoldRequest request, String idempotencyKey);
@@ -14,9 +16,9 @@ public interface SeatHoldService {
 
 	void releaseExpiredHolds();
 
-	SeatHoldItem addHoldItems(Long holdId, List<Long> showSeatIds);
+	SeatHoldItemEntity addHoldItems(Long holdId, List<Long> showSeatIds);
 
-	SeatHoldItem getHoldItems(Long holdId);
+	SeatHoldItemEntity getHoldItems(Long holdId);
 
 	void deleteHoldItems(Long holdId);
 
